@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestor de Obras - Jaboatão dos Guararapes</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .progress-bar-container {
+            background-color: #e2e8f0;
+            border-radius: 9999px;
+            overflow: hidden;
+        }
+        .progress-bar-fill {
+            height: 100%;
+            transition: width 0.5s ease-in-out;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 font-sans min-h-screen">
+    
+    <nav class="bg-white border-b border-slate-200 py-4 px-6 sticky top-0 z-10 shadow-sm">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <h1 class="text-2xl font-bold text-slate-800 flex items-center gap-2">
+                <i class="fas fa-hard-hat text-amber-500"></i>
+                Obras <span id="nav-cidade-nome">Jaboatão</span>
+            </h1>
+            <div id="nav-municipio-detalhe" class="text-sm text-slate-500">
+                Jaboatão dos Guararapes
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-7xl mx-auto p-6 space-y-10">
+        
+        <!-- Seção de Obras Ativas -->
+        <section id="obras-ativas">
+            <div class="flex flex-col md:flex-row md:items-center justify-between mb-6 gap-4">
+                <h2 class="text-xl font-semibold text-slate-800 border-l-4 border-amber-500 pl-3">
+                    Listagem de Obras
+                </h2>
+                
+                <div class="flex flex-wrap items-center gap-3 bg-white p-2 rounded-lg border border-slate-200 shadow-sm">
+                    <div class="flex items-center gap-2">
+                        <label for="filtro-municipio" class="text-sm font-bold text-slate-500 uppercase ml-2">Cidade:</label>
+                        <select id="filtro-municipio" class="bg-slate-50 border-none text-slate-700 text-sm rounded-md focus:ring-amber-500 block p-2 font-medium outline-none">
+                            <option value="JABOATÃO DOS GUARARAPES" selected>Jaboatão dos Guararapes</option>
+                            <option value="RECIFE">Recife</option>
+                            <option value="OLINDA">Olinda</option>
+                            <option value="CARUARU">Caruaru</option>
+                            <option value="PETROLINA">Petrolina</option>
+                            <option value="PAULISTA">Paulista</option>
+                            <option value="CABO DE SANTO AGOSTINHO">Cabo de Santo Agostinho</option>
+                            <option value="CAMARAGIBE">Camaragibe</option>
+                            <option value="IPOJUCA">Ipojuca</option>
+                        </select>
+                    </div>
+
+                    <div class="h-6 w-px bg-slate-200 hidden md:block"></div>
+
+                    <div class="flex items-center gap-2">
+                        <label for="filtro-ano" class="text-sm font-bold text-slate-500 uppercase ml-2">Ano:</label>
+                        <select id="filtro-ano" class="bg-slate-50 border-none text-slate-700 text-sm rounded-md focus:ring-amber-500 block p-2 font-medium outline-none">
+                            <option value="todos">Todos os anos</option>
+                            <option value="2024">2024</option>
+                            <option value="2023">2023</option>
+                            <option value="2022">2022</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-slate-50 border-b border-slate-200">
+                                <th class="px-6 py-4 font-semibold text-slate-600">Objeto / Empresa</th>
+                                <th class="px-6 py-4 font-semibold text-slate-600">Situação</th>
+                                <th class="px-6 py-4 font-semibold text-slate-600">Início</th>
+                                <th class="px-6 py-4 font-semibold text-slate-600">Conclusão</th>
+                                <th class="px-6 py-4 font-semibold text-slate-600">Valor Contratado</th>
+                                <th class="px-6 py-4 font-semibold text-slate-600">Progresso</th>
+                                <th class="px-6 py-4 font-semibold text-slate-600 text-center">Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody id="lista-obras" class="divide-y divide-slate-100">
+                            <!-- Preenchido via JavaScript -->
+                            <tr>
+                                <td colspan="7" class="px-6 py-10 text-center text-slate-400 italic">
+                                    Carregando obras...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div id="mensagem-vazio" class="hidden p-10 text-center text-slate-500">
+                    <i class="fas fa-info-circle mb-2 text-2xl block"></i>
+                    Não existem obras cadastradas no momento.
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção de Obras Paralisadas -->
+        <section id="obras-paralisadas-container">
+            <h2 class="text-xl font-semibold text-slate-800 border-l-4 border-red-500 pl-3 mb-6">
+                Obras Paralisadas
+            </h2>
+            <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-red-50 border-b border-red-100">
+                                <th class="px-6 py-4 font-semibold text-red-700">Objeto</th>
+                                <th class="px-6 py-4 font-semibold text-red-700">Motivo da Paralisação</th>
+                                <th class="px-6 py-4 font-semibold text-red-700">Responsável</th>
+                                <th class="px-6 py-4 font-semibold text-red-700">Previsão Reinício</th>
+                            </tr>
+                        </thead>
+                        <tbody id="lista-paralisadas" class="divide-y divide-slate-100">
+                            <!-- Preenchido via JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+                <div id="mensagem-paralisadas-vazio" class="hidden p-10 text-center text-slate-500">
+                    Não existem obras paralisadas.
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="max-w-7xl mx-auto p-6 text-center text-slate-400 text-sm border-t border-slate-200 mt-10">
+        &copy; 2026 Prefeitura de Jaboatão dos Guararapes - Transparência de Obras
+    </footer>
+
+    <script type="module" src="/obras.js"></script>
+</body>
+</html>

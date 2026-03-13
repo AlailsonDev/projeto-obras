@@ -1,0 +1,5 @@
+{
+  "name": "Obras Jaboatão",
+  "description": "Sistema de monitoramento de obras públicas da Prefeitura de Jaboatão dos Guararapes.",
+  "requestFramePermissions": ["geolocation"]
+}
